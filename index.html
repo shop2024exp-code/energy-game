@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدينة الطاقة المنهارة ⚡ | أ. عمار العوض</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  --neon-blue: #00d4ff;
+  --neon-orange: #ff6b00;
+  --neon-purple: #b44fff;
+  --neon-green: #00ff88;
+  --neon-red: #ff2244;
+  --dark-bg: #050a18;
+  --dark-card: rgba(10,20,45,0.85);
+  --dark-card2: rgba(5,15,35,0.9);
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(0,212,255,0.2);
+  --text-main: #e8f4ff;
+  --text-muted: #7aa0c0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+#bg-canvas {
+  position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;
+}
+
+.screen { display:none; position:relative; z-index:10; min-height:100vh; }
+.screen.active { display:flex; flex-direction:column; }
+
+.particle {
+  position:fixed; border-radius:50%; pointer-events:none; animation: floatUp linear infinite;
+  z-index:1;
+}
+@keyframes floatUp {
+  0%{transform:translateY(100vh) scale(0); opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:0.6;}
+  100%{transform:translateY(-20px) scale(1); opacity:0;}
+}
+
+.glass-card {
+  background: var(--dark-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 30px rgba(0,212,255,0.1), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.neon-blue { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue), 0 0 40px rgba(0,212,255,0.4); }
+.neon-orange { color: var(--neon-orange); text-shadow: 0 0 20px var(--neon-orange), 0 0 40px rgba(255,107,0,0.4); }
+.neon-purple { color: var(--neon-purple); text-shadow: 0 0 20px var(--neon-purple), 0 0 40px rgba(180,79,255,0.4); }
+.neon-green { color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); }
+.neon-red { color: var(--neon-red); text-shadow: 0 0 20px var(--neon-red); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b00, #ff9500);
+  border: none; border-radius: 12px; color: #fff;
+  font-family: 'Tajawal', sans-serif; font-size: 18px; font-weight: 700;
+  padding: 14px 36px; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 0 25px rgba(255,107,0,0.5), 0 4px 15px rgba(0,0,0,0.3);
+  position:relative; overflow:hidden;
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 40px rgba(255,107,0,0.7), 0 8px 25px rgba(0,0,0,0.4); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--neon-blue); border-radius: 12px; color: var(--neon-blue);
+  font-family: 'Tajawal', sans-serif; font-size: 16px; font-weight: 600;
+  padding: 11px 28px; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(0,212,255,0.2);
+}
+.btn-secondary:hover { background: rgba(0,212,255,0.1); box-shadow: 0 0 25px rgba(0,212,255,0.4); transform: translateY(-1px); }
+
+/* HOME SCREEN */
+#home-screen {
+  align-items:center; justify-content:center; padding: 40px 20px;
+  text-align:center; gap:24px;
+}
+
+.game-logo { animation: logoPulse 3s ease-in-out infinite; }
+@keyframes logoPulse {
+  0%,100%{filter:drop-shadow(0 0 20px rgba(0,212,255,0.6));}
+  50%{filter:drop-shadow(0 0 40px rgba(255,107,0,0.8));}
+}
+
+.game-title {
+  font-size: clamp(28px,6vw,52px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #00d4ff, #ff6b00, #b44fff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+  animation: titleShimmer 4s linear infinite;
+  background-size: 200% auto;
+}
+@keyframes titleShimmer {
+  0%{background-position:0% center;}
+  100%{background-position:200% center;}
+}
+
+.game-subtitle { font-size: 16px; color: var(--text-muted); letter-spacing: 2px; }
+
+.home-form { display:flex; flex-direction:column; gap:16px; width:100%; max-width:460px; }
+
+.input-field {
+  background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 12px; color: var(--text-main); font-family:'Tajawal',sans-serif;
+  font-size: 16px; padding: 14px 18px; width:100%; transition: all 0.3s;
+  outline:none; text-align:right;
+}
+.input-field:focus { border-color: var(--neon-blue); box-shadow: 0 0 20px rgba(0,212,255,0.25); }
+.input-field::placeholder { color: var(--text-muted); }
+
+.char-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.char-card {
+  background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 16px 10px; cursor: pointer; transition: all 0.3s; text-align:center;
+}
+.char-card:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.5); }
+.char-card.selected { border-color: var(--neon-orange); background: rgba(255,107,0,0.15);
+  box-shadow: 0 0 20px rgba(255,107,0,0.3); }
+.char-icon { font-size: 36px; display:block; margin-bottom:8px; }
+.char-name { font-size: 13px; font-weight: 700; }
+.char-type { font-size: 11px; color: var(--text-muted); margin-top:3px; }
+
+.stats-bar { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.stat-item {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 10px 18px; text-align:center; min-width:80px;
+}
+.stat-val { font-size:20px; font-weight:800; }
+.stat-label { font-size:11px; color:var(--text-muted); margin-top:2px; }
+
+/* MAP SCREEN */
+#map-screen { padding:30px 20px; align-items:center; }
+.map-header { text-align:center; margin-bottom:30px; }
+.map-title { font-size:28px; font-weight:800; margin-bottom:6px; }
+
+.city-map {
+  width:100%; max-width:700px;
+  background: linear-gradient(135deg, rgba(0,20,50,0.9), rgba(5,10,30,0.95));
+  border: 1px solid rgba(0,212,255,0.2); border-radius:20px;
+  padding:30px; position:relative;
+  box-shadow: 0 0 60px rgba(0,212,255,0.1);
+}
+
+.zone-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.zone-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  border-radius:14px; padding:20px; cursor:pointer; transition: all 0.3s;
+  position:relative; overflow:hidden; text-align:center;
+}
+.zone-card:not(.locked):hover { transform:translateY(-4px); border-color: var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0,212,255,0.2); }
+.zone-card.locked { opacity:0.5; cursor:not-allowed; filter:grayscale(60%); }
+.zone-card.completed { border-color: var(--neon-green); }
+.zone-card.completed::after {
+  content:"✓"; position:absolute; top:10px; left:10px;
+  color:var(--neon-green); font-size:18px; font-weight:900;
+  text-shadow: 0 0 10px var(--neon-green);
+}
+.zone-icon { font-size:44px; display:block; margin-bottom:10px;
+  animation: iconFloat 3s ease-in-out infinite; }
+@keyframes iconFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+.zone-name { font-size:16px; font-weight:700; margin-bottom:4px; }
+.zone-desc { font-size:12px; color:var(--text-muted); }
+.zone-status { font-size:11px; margin-top:8px; padding:4px 10px; border-radius:20px; display:inline-block; }
+.zone-status.open { background:rgba(0,212,255,0.15); color:var(--neon-blue); }
+.zone-status.locked-s { background:rgba(255,255,255,0.08); color:var(--text-muted); }
+.zone-status.done { background:rgba(0,255,136,0.15); color:var(--neon-green); }
+.center-zone {
+  grid-column: span 2; background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(180,79,255,0.1));
+  border-color: rgba(255,107,0,0.3);
+}
+
+/* STAGE SCREENS */
+.stage-header {
+  background: rgba(0,0,0,0.5); border-bottom:1px solid rgba(0,212,255,0.2);
+  padding:14px 24px; display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:10px;
+}
+.stage-title { font-size:20px; font-weight:800; }
+.stage-meta { display:flex; gap:16px; align-items:center; }
+.timer-display {
+  font-size:22px; font-weight:800; color:var(--neon-orange); font-variant-numeric:tabular-nums;
+  background:rgba(255,107,0,0.1); border:1px solid rgba(255,107,0,0.3);
+  border-radius:8px; padding:6px 14px;
+}
+.timer-display.urgent { color:var(--neon-red); border-color:rgba(255,34,68,0.5); animation:timerUrgent 0.5s ease-in-out infinite; }
+@keyframes timerUrgent { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+.score-display { font-size:16px; color:var(--neon-blue); font-weight:700; }
+
+.stage-content { flex:1; padding:24px; display:flex; flex-direction:column; gap:20px; }
+
+/* STAGE 1: ENGINE */
+.engine-room {
+  display:grid; grid-template-columns:1fr 340px; gap:20px; flex:1;
+}
+
+.engine-visual {
+  background: linear-gradient(135deg, rgba(255,107,0,0.05), rgba(0,0,0,0.3));
+  border: 1px solid rgba(255,107,0,0.2); border-radius:16px;
+  padding:24px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; position:relative; overflow:hidden;
+}
+
+.gear {
+  fill:none; stroke: var(--neon-orange); stroke-width:3;
+  transform-origin:center; animation:gearSpin 4s linear infinite;
+}
+.gear.slow { animation-duration:8s; }
+.gear.reverse { animation-direction:reverse; }
+.gear.stopped { animation-play-state:paused; opacity:0.4; }
+@keyframes gearSpin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+.piston {
+  fill:rgba(0,212,255,0.3); stroke:var(--neon-blue); stroke-width:2;
+  animation:pistonMove 1.2s ease-in-out infinite;
+}
+.piston.stopped { animation-play-state:paused; opacity:0.3; }
+@keyframes pistonMove { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-30px);} }
+
+.temp-gauge-wrap { width:100%; }
+.temp-label { font-size:13px; color:var(--text-muted); margin-bottom:8px; display:flex; justify-content:space-between; }
+.temp-bar { height:16px; background:rgba(255,255,255,0.08); border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.1); position:relative; }
+.temp-fill { height:100%; border-radius:8px; transition: width 0.5s, background 0.5s;
+  background: linear-gradient(90deg, #00d4ff, #ff6b00, #ff2244); position:relative; }
+.temp-fill::after { content:''; position:absolute; right:0; top:0; bottom:0; width:4px; background:rgba(255,255,255,0.8); border-radius:0 8px 8px 0; }
+.temp-value { text-align:center; font-size:28px; font-weight:800; margin-top:8px; }
+
+.engine-controls {
+  background: var(--dark-card2); border:1px solid var(--glass-border);
+  border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:16px;
+}
+.ctrl-title { font-size:16px; font-weight:700; color:var(--neon-blue); border-bottom:1px solid rgba(0,212,255,0.2); padding-bottom:10px; }
+
+.drag-items { display:flex; flex-direction:column; gap:10px; }
+.drag-item {
+  background: rgba(255,255,255,0.06); border:2px dashed rgba(255,255,255,0.2);
+  border-radius:10px; padding:12px 14px; cursor:grab; transition:all 0.2s;
+  display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600;
+  user-select:none;
+}
+.drag-item:hover { border-color:var(--neon-orange); background:rgba(255,107,0,0.1); transform:scale(1.02); }
+.drag-item.dragging { opacity:0.5; transform:scale(0.95); }
+.drag-item .item-icon { font-size:22px; }
+
+.drop-zones { display:flex; flex-direction:column; gap:8px; }
+.drop-zone {
+  background: rgba(0,212,255,0.05); border:2px dashed rgba(0,212,255,0.3);
+  border-radius:10px; padding:12px 14px; min-height:52px; transition:all 0.2s;
+  display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-muted);
+  flex-direction: column; align-items: flex-start;
+}
+.drop-zone.drag-over { border-color:var(--neon-green); background:rgba(0,255,136,0.1); box-shadow:0 0 15px rgba(0,255,136,0.2); }
+.drop-zone.filled { border-style:solid; border-color:rgba(0,212,255,0.4); background:rgba(0,212,255,0.1); color:var(--text-main); }
+.drop-zone.correct { border-color:var(--neon-green); background:rgba(0,255,136,0.15); }
+.drop-zone.wrong { border-color:var(--neon-red); background:rgba(255,34,68,0.15); animation:shake 0.4s; }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+
+/* Drop zone hint */
+.drop-zone-hint {
+  font-size:11px; color:rgba(0,212,255,0.6); font-style:italic;
+  border-top: 1px solid rgba(0,212,255,0.15); margin-top:6px; padding-top:5px; width:100%;
+  display:none;
+}
+.drop-zone.correct .drop-zone-hint { display:block; }
+
+/* Engine SVG illustration */
+.engine-illustration {
+  width:100%; max-width:300px;
+  background: rgba(0,0,0,0.4);
+  border:1px solid rgba(255,107,0,0.3);
+  border-radius:12px; overflow:hidden;
+}
+
+/* STAGE 2: REFRIGERATION */
+.fridge-room {
+  display:grid; grid-template-columns:1fr 300px; gap:20px; flex:1;
+}
+
+.fridge-visual {
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(0,0,0,0.3));
+  border:1px solid rgba(0,212,255,0.2); border-radius:16px;
+  padding:24px; position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center;
+}
+
+.cycle-display { width:100%; max-width:400px; }
+.cycle-node {
+  background:rgba(0,212,255,0.1); border:2px solid var(--neon-blue);
+  border-radius:14px; padding:14px 18px; text-align:center; margin:8px 0;
+  font-size:14px; font-weight:700; transition:all 0.5s; position:relative;
+}
+.cycle-node.active-node { background:rgba(0,212,255,0.25); box-shadow:0 0 20px rgba(0,212,255,0.4); transform:scale(1.03); }
+.cycle-node.hot { background:rgba(255,107,0,0.2); border-color:var(--neon-orange); }
+.cycle-node.cold { background:rgba(0,212,255,0.2); border-color:var(--neon-blue); }
+.cycle-node-hint {
+  font-size:11px; color:rgba(0,212,255,0.75); font-style:italic; margin-top:5px;
+  border-top:1px dashed rgba(0,212,255,0.2); padding-top:5px;
+  display:none;
+}
+.cycle-node.active-node .cycle-node-hint { display:block; }
+.cycle-node.hot .cycle-node-hint { color: rgba(255,180,0,0.85); border-top-color:rgba(255,107,0,0.3); }
+.cycle-node.cold .cycle-node-hint { color: rgba(0,220,255,0.85); }
+
+.cycle-arrow { text-align:center; color:var(--neon-blue); font-size:20px; line-height:1; margin:2px 0;
+  animation:arrowPulse 1s ease-in-out infinite; }
+@keyframes arrowPulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+.ice-effect {
+  position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none;
+  opacity:0; transition:opacity 1s; z-index:5;
+  background: radial-gradient(circle at 50% 50%, rgba(0,200,255,0.15), transparent 70%);
+}
+.ice-effect.active { opacity:1; }
+
+.fridge-controls { background:var(--dark-card2); border:1px solid var(--glass-border); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+
+/* STAGE 3: HEAT TRANSFER */
+.heat-arena { flex:1; display:flex; flex-direction:column; gap:20px; }
+
+.scenario-card {
+  background: linear-gradient(135deg, rgba(255,107,0,0.08), rgba(0,0,0,0.4));
+  border:1px solid rgba(255,107,0,0.25); border-radius:16px; padding:24px;
+  display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;
+}
+.scenario-anim { font-size:72px; animation:sceneFloat 2s ease-in-out infinite; }
+@keyframes sceneFloat { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-8px) scale(1.05);} }
+.scenario-text { font-size:18px; font-weight:700; max-width:480px; line-height:1.5; }
+.scenario-detail { font-size:14px; color:var(--text-muted); }
+
+.heat-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.heat-choice {
+  background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.15);
+  border-radius:14px; padding:20px 14px; cursor:pointer; transition:all 0.25s; text-align:center;
+}
+.heat-choice:hover { transform:translateY(-4px); border-color:var(--neon-blue); box-shadow:0 0 20px rgba(0,212,255,0.2); }
+.heat-choice.correct-ans { border-color:var(--neon-green); background:rgba(0,255,136,0.15); animation:successPulse 0.6s; }
+.heat-choice.wrong-ans { border-color:var(--neon-red); background:rgba(255,34,68,0.15); animation:shake 0.4s; }
+@keyframes successPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+.choice-icon { font-size:40px; display:block; margin-bottom:10px; }
+.choice-name { font-size:16px; font-weight:800; }
+.choice-desc { font-size:12px; color:var(--text-muted); margin-top:5px; }
+
+.progress-bar-wrap { background:rgba(255,255,255,0.08); border-radius:8px; height:10px; overflow:hidden; margin-top:4px; }
+.progress-bar-fill { height:100%; border-radius:8px; background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple)); transition:width 0.5s; }
+
+/* STAGE 4: BOSS FIGHT */
+.boss-arena { flex:1; display:grid; grid-template-columns:1fr 300px; gap:20px; }
+
+.boss-visual {
+  background: linear-gradient(135deg, rgba(180,79,255,0.08), rgba(255,34,68,0.05));
+  border:1px solid rgba(180,79,255,0.2); border-radius:16px;
+  padding:24px; display:flex; flex-direction:column; align-items:center; gap:20px; position:relative; overflow:hidden;
+}
+
+.boss-entity {
+  font-size:100px; animation:bossFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255,34,68,0.6));
+}
+@keyframes bossFloat { 0%,100%{transform:translateY(0) scale(1) rotate(-3deg);} 50%{transform:translateY(-15px) scale(1.05) rotate(3deg);} }
+
+.boss-hp { width:100%; }
+.boss-hp-label { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
+.boss-hp-bar { height:22px; background:rgba(255,255,255,0.08); border-radius:11px; overflow:hidden; border:1px solid rgba(255,34,68,0.3); }
+.boss-hp-fill { height:100%; border-radius:11px; background:linear-gradient(90deg,#ff2244,#ff6b00); transition:width 0.6s; position:relative; }
+.boss-hp-fill::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.2) 50%,transparent 100%);
+  animation:hpShine 2s linear infinite; }
+@keyframes hpShine { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
+
+.player-hp { width:100%; }
+.player-hp-bar { height:16px; background:rgba(255,255,255,0.08); border-radius:8px; overflow:hidden; }
+.player-hp-fill { height:100%; border-radius:8px; background:linear-gradient(90deg,var(--neon-green),var(--neon-blue)); transition:width 0.5s; }
+
+.boss-question { background:var(--dark-card2); border:1px solid var(--glass-border); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+.boss-q-text { font-size:16px; font-weight:700; line-height:1.5; }
+.boss-answers { display:flex; flex-direction:column; gap:10px; }
+.boss-answer {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15);
+  border-radius:10px; padding:12px 16px; cursor:pointer; transition:all 0.2s;
+  font-size:14px; font-weight:600; text-align:right;
+}
+.boss-answer:hover { border-color:var(--neon-blue); background:rgba(0,212,255,0.1); }
+.boss-answer.b-correct { border-color:var(--neon-green); background:rgba(0,255,136,0.15); }
+.boss-answer.b-wrong { border-color:var(--neon-red); background:rgba(255,34,68,0.15); animation:shake 0.4s; }
+
+/* Boss hint box */
+.boss-hint-box {
+  background: rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.2);
+  border-radius:10px; padding:10px 14px; font-size:13px; color:rgba(0,212,255,0.9);
+  font-style:italic; display:none; margin-top:4px;
+}
+.boss-hint-box.show { display:block; }
+
+.boss-attacks { position:absolute; pointer-events:none; top:0;left:0;right:0;bottom:0; }
+.fire-ball {
+  position:absolute; font-size:28px; animation:fireBall 2s linear;
+  filter:drop-shadow(0 0 10px rgba(255,100,0,0.8));
+}
+@keyframes fireBall { 0%{top:30%; left:10%; opacity:1;} 100%{top:70%; left:80%; opacity:0; transform:scale(1.5);} }
+
+/* FEEDBACK OVERLAY */
+.feedback-overlay {
+  position:fixed; top:0;left:0;right:0;bottom:0; z-index:100;
+  display:none; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(8px);
+}
+.feedback-overlay.show { display:flex; }
+.feedback-box {
+  background:var(--dark-card); border-radius:20px; padding:40px; text-align:center;
+  max-width:420px; width:90%; animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  border:1px solid rgba(255,255,255,0.1);
+}
+@keyframes popIn { 0%{transform:scale(0.5); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+.feedback-icon { font-size:64px; margin-bottom:16px; display:block; }
+.feedback-title { font-size:26px; font-weight:800; margin-bottom:10px; }
+.feedback-desc { font-size:15px; color:var(--text-muted); line-height:1.6; margin-bottom:24px; }
+
+/* WIN SCREEN */
+#win-screen { align-items:center; justify-content:center; padding:40px 20px; text-align:center; gap:20px; }
+.win-trophy { font-size:100px; animation:trophyBounce 1s cubic-bezier(0.34,1.56,0.64,1); filter:drop-shadow(0 0 30px rgba(255,200,0,0.8)); }
+@keyframes trophyBounce { 0%{transform:scale(0) rotate(-20deg); opacity:0;} 100%{transform:scale(1) rotate(0deg); opacity:1;} }
+.win-title { font-size:36px; font-weight:900; }
+.win-score { font-size:60px; font-weight:900; }
+.win-details { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:420px; margin:0 auto; }
+.win-stat { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px; }
+.win-stat-val { font-size:24px; font-weight:800; }
+.win-stat-label { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+/* TEACHER PANEL */
+#teacher-screen { padding:30px 20px; }
+.panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+.panel-title { font-size:26px; font-weight:800; }
+.teacher-table { width:100%; border-collapse:collapse; background:var(--dark-card); border-radius:14px; overflow:hidden; }
+.teacher-table th { background:rgba(0,212,255,0.1); padding:14px 16px; font-size:14px; font-weight:700; color:var(--neon-blue); text-align:right; }
+.teacher-table td { padding:12px 16px; font-size:14px; border-bottom:1px solid rgba(255,255,255,0.05); }
+.teacher-table tr:last-child td { border-bottom:none; }
+.teacher-table tr:hover td { background:rgba(255,255,255,0.03); }
+.rank-badge { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+.rank-1 { background:rgba(255,200,0,0.2); color:#ffc800; }
+.rank-2 { background:rgba(180,180,180,0.2); color:#b0b0b0; }
+.rank-3 { background:rgba(205,127,50,0.2); color:#cd7f32; }
+
+.music-btn {
+  position:fixed; bottom:20px; left:20px; z-index:200;
+  width:44px; height:44px; border-radius:50%; border:1px solid rgba(0,212,255,0.3);
+  background:rgba(0,20,40,0.9); color:var(--neon-blue); font-size:18px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s; backdrop-filter:blur(10px);
+}
+.music-btn:hover { box-shadow:0 0 20px rgba(0,212,255,0.4); transform:scale(1.1); }
+
+.nav-btn {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px; color:var(--text-muted); font-family:'Tajawal',sans-serif;
+  font-size:14px; padding:8px 16px; cursor:pointer; transition:all 0.2s;
+}
+.nav-btn:hover { border-color:var(--neon-blue); color:var(--text-main); }
+
+@media (max-width: 640px) {
+  .engine-room, .fridge-room, .boss-arena { grid-template-columns:1fr; }
+  .heat-choices { grid-template-columns:1fr; }
+  .char-grid { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .zone-grid { grid-template-columns:1fr; }
+  .center-zone { grid-column:span 1; }
+  .win-details { grid-template-columns:repeat(3,1fr); }
+}
+
+.stage-content { overflow-y:auto; max-height:calc(100vh - 80px); }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<button class="music-btn" id="musicBtn" title="تشغيل/إيقاف الموسيقى">🎵</button>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="home-screen">
+  <div class="game-logo">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="38" stroke="#00d4ff" stroke-width="1.5" opacity="0.4"/>
+      <circle cx="40" cy="40" r="28" stroke="#ff6b00" stroke-width="1.5" opacity="0.5"/>
+      <polygon points="40,15 55,55 25,55" fill="none" stroke="#b44fff" stroke-width="2"/>
+      <circle cx="40" cy="40" r="8" fill="#00d4ff" opacity="0.8"/>
+      <text x="40" y="45" text-anchor="middle" font-size="12" fill="white" font-weight="900">⚡</text>
+    </svg>
+  </div>
+
+  <h1 class="game-title">مدينة الطاقة المنهارة</h1>
+  <p class="game-subtitle">⚡ مغامرة علمية تفاعلية ⚡</p>
+
+  <div style="text-align:center; padding:10px 20px; background:rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.2); border-radius:12px; display:inline-block;">
+    <span style="font-size:13px; color:var(--text-muted);">فكرة وإعداد: </span>
+    <span style="font-size:14px; font-weight:800; color:var(--neon-blue);">أ. عمار العوض</span>
+    <span style="font-size:12px; color:var(--text-muted); margin-right:8px;"> | مادة العلوم — الصف الثاني المتوسط</span>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-val neon-blue" id="hStars">0</div><div class="stat-label">⭐ نقاط</div></div>
+    <div class="stat-item"><div class="stat-val neon-purple" id="hGems">0</div><div class="stat-label">💎 جواهر</div></div>
+    <div class="stat-item"><div class="stat-val neon-orange" id="hLevel">1</div><div class="stat-label">🏆 المستوى</div></div>
+  </div>
+
+  <div class="home-form glass-card" style="padding:24px; max-width:460px;">
+    <input class="input-field" id="playerName" type="text" placeholder="✏️ اكتب اسمك هنا..." maxlength="30">
+
+    <div style="font-size:15px; font-weight:700; color:var(--text-muted); text-align:center;">اختر شخصيتك</div>
+    <div class="char-grid" id="charGrid">
+      <div class="char-card selected" data-char="fire" onclick="selectChar(this,'fire')">
+        <span class="char-icon">🔥</span>
+        <div class="char-name neon-orange">مهندس النار</div>
+        <div class="char-type">+20% طاقة</div>
+      </div>
+      <div class="char-card" data-char="ice" onclick="selectChar(this,'ice')">
+        <span class="char-icon">❄️</span>
+        <div class="char-name neon-blue">مهندس الجليد</div>
+        <div class="char-type">+20% دقة</div>
+      </div>
+      <div class="char-card" data-char="energy" onclick="selectChar(this,'energy')">
+        <span class="char-icon">⚡</span>
+        <div class="char-name neon-purple">عالم الطاقة</div>
+        <div class="char-type">+20% وقت</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startGame()" style="width:100%; margin-top:8px; font-size:20px; padding:16px;">
+      🚀 ابدأ المغامرة
+    </button>
+    <button class="btn-secondary" onclick="askTeacherPassword()" style="width:100%; margin-top:8px;">
+      📊 لوحة المعلم
+    </button>
+  </div>
+</div>
+
+<!-- MAP SCREEN -->
+<div class="screen" id="map-screen">
+  <div class="map-header">
+    <div class="map-title">🗺️ خريطة <span class="neon-blue">المدينة المنهارة</span></div>
+    <div style="color:var(--text-muted); font-size:14px;" id="mapPlayerGreet"></div>
+    <div class="stats-bar" style="justify-content:center;">
+      <div class="stat-item"><div class="stat-val neon-blue" id="mapScore">0</div><div class="stat-label">⭐ نقاط</div></div>
+      <div class="stat-item"><div class="stat-val neon-green" id="mapCompleted">0/4</div><div class="stat-label">✅ منجز</div></div>
+    </div>
+  </div>
+
+  <div class="city-map glass-card" style="max-width:700px; margin:0 auto;">
+    <div class="zone-grid">
+      <div class="zone-card" id="zone-1" onclick="enterZone(1)">
+        <span class="zone-icon">🚗</span>
+        <div class="zone-name">مصنع المحركات</div>
+        <div class="zone-desc">أصلح المحرك الحراري المعطل</div>
+        <span class="zone-status open">متاح الآن</span>
+      </div>
+      <div class="zone-card locked" id="zone-2" onclick="enterZone(2)">
+        <span class="zone-icon">❄️</span>
+        <div class="zone-name">مركز التبريد</div>
+        <div class="zone-desc">أعد دورة التبريد للعمل</div>
+        <span class="zone-status locked-s">🔒 مغلق</span>
+      </div>
+      <div class="zone-card locked" id="zone-3" onclick="enterZone(3)">
+        <span class="zone-icon">🔬</span>
+        <div class="zone-name">المختبر الحراري</div>
+        <div class="zone-desc">تعرف على طرق انتقال الحرارة</div>
+        <span class="zone-status locked-s">🔒 مغلق</span>
+      </div>
+      <div class="zone-card locked center-zone" id="zone-4" onclick="enterZone(4)">
+        <span class="zone-icon">🌋</span>
+        <div class="zone-name">مفاعل الحرارة الكبرى</div>
+        <div class="zone-desc">⚡ المعركة النهائية — الوحش الحراري</div>
+        <span class="zone-status locked-s">🔒 مغلق</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 1 — ENGINE -->
+<div class="screen" id="stage1-screen">
+  <div class="stage-header">
+    <div>
+      <div class="stage-title">🚗 المرحلة ١: إصلاح المحرك</div>
+      <div style="font-size:13px; color:var(--text-muted);">رتّب أشواط آلة الاحتراق الداخلي بالترتيب الصحيح</div>
+    </div>
+    <div class="stage-meta">
+      <div class="timer-display" id="timer1">02:30</div>
+      <div class="score-display" id="score1">⭐ 0</div>
+      <button class="nav-btn" onclick="showMap()">🗺️ الخريطة</button>
+    </div>
+  </div>
+
+  <div class="stage-content">
+    <div class="engine-room">
+      <div class="engine-visual">
+        <div style="font-size:16px; font-weight:700; color:var(--neon-orange); margin-bottom:4px;">محرك الاحتراق الداخلي</div>
+
+        <!-- Engine SVG Illustration -->
+        <svg width="260" height="200" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" style="border-radius:10px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,107,0,0.25);">
+          <!-- Engine block -->
+          <rect x="60" y="60" width="140" height="110" rx="8" fill="rgba(40,20,5,0.7)" stroke="#ff6b00" stroke-width="1.5"/>
+          <!-- Cylinder -->
+          <rect x="95" y="65" width="70" height="90" rx="4" fill="rgba(30,15,5,0.8)" stroke="rgba(255,150,0,0.5)" stroke-width="1"/>
+          <!-- Piston -->
+          <rect id="svgPiston" x="100" y="100" width="60" height="22" rx="3" fill="rgba(0,180,220,0.4)" stroke="#00d4ff" stroke-width="1.5"/>
+          <!-- Piston rod -->
+          <line id="svgPistonRod" x1="130" y1="122" x2="130" y2="145" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Crankshaft circle -->
+          <circle cx="130" cy="155" r="12" fill="none" stroke="#ff6b00" stroke-width="2" id="svgCrank"/>
+          <circle cx="130" cy="155" r="4" fill="#ff6b00" opacity="0.7"/>
+          <!-- Spark plug -->
+          <rect x="118" y="58" width="24" height="10" rx="2" fill="rgba(255,200,0,0.2)" stroke="#ffc800" stroke-width="1" id="svgSpark"/>
+          <circle cx="130" cy="58" r="3" fill="#ffc800" opacity="0" id="svgSparkFlash"/>
+          <!-- Intake valve (right) -->
+          <rect x="165" y="68" width="10" height="20" rx="2" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="1" id="svgIntakeValve"/>
+          <!-- Exhaust valve (left) -->
+          <rect x="85" y="68" width="10" height="20" rx="2" fill="rgba(255,80,0,0.2)" stroke="#ff6b00" stroke-width="1" id="svgExhaustValve"/>
+          <!-- Arrows for gas flow -->
+          <text x="185" y="82" font-size="14" fill="rgba(0,212,255,0.5)" id="svgIntakeArrow">→</text>
+          <text x="60" y="82" font-size="14" fill="rgba(255,107,0,0.5)" id="svgExhaustArrow">←</text>
+          <!-- Labels -->
+          <text x="130" y="196" text-anchor="middle" font-size="10" fill="#7aa0c0" font-family="Tajawal,sans-serif">المحرك الحراري — آلة الاحتراق الداخلي</text>
+          <text x="172" y="62" font-size="9" fill="#00d4ff" font-family="Tajawal,sans-serif">صمام الحقن</text>
+          <text x="40" y="62" font-size="9" fill="#ff6b00" font-family="Tajawal,sans-serif">صمام العادم</text>
+          <!-- Gears bottom -->
+          <g transform="translate(40,155)">
+            <circle class="gear stopped" id="gear1" cx="0" cy="0" r="18" stroke-dasharray="8 4" fill="none" stroke="#ff6b00" stroke-width="2"/>
+            <circle cx="0" cy="0" r="5" fill="#ff6b00" opacity="0.4"/>
+          </g>
+          <g transform="translate(220,155)">
+            <circle class="gear slow reverse stopped" id="gear2" cx="0" cy="0" r="12" stroke-dasharray="6 3" fill="none" stroke="#ff6b00" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3" fill="#ff6b00" opacity="0.4"/>
+          </g>
+          <!-- Defs -->
+          <defs>
+            <linearGradient id="tempGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="50%" stop-color="#ff6b00"/>
+              <stop offset="100%" stop-color="#ff2244"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="temp-gauge-wrap" style="width:100%; max-width:280px;">
+          <div class="temp-label">
+            <span>❄️ بارد</span>
+            <span>✅ مثالي</span>
+            <span>🔥 حار</span>
+          </div>
+          <div class="temp-bar">
+            <div class="temp-fill" id="tempFill" style="width:20%"></div>
+          </div>
+          <div class="temp-value neon-orange" id="tempVal">120°C</div>
+        </div>
+
+        <div style="text-align:center; font-size:13px; color:var(--text-muted);" id="engineStatus">
+          ⚠️ المحرك متوقف — رتب الأشواط لتشغيله
+        </div>
+      </div>
+
+      <div class="engine-controls">
+        <div class="ctrl-title">🔧 أشواط المحرك — اسحب وأفلت</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-bottom:4px;">اسحب كل شوط إلى الخانة المناسبة</div>
+
+        <div class="drag-items" id="dragItems">
+          <div class="drag-item" draggable="true" data-id="شوط الحقن" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">💉</span>شوط الحقن
+          </div>
+          <div class="drag-item" draggable="true" data-id="شوط الضغط" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">🔩</span>شوط الضغط
+          </div>
+          <div class="drag-item" draggable="true" data-id="شوط الاشتعال" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">🔥</span>شوط الاشتعال
+          </div>
+          <div class="drag-item" draggable="true" data-id="شوط العادم" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">💨</span>شوط العادم
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:700; color:var(--neon-blue); margin-top:8px;">رتّب الأشواط الأربعة (١ ← ٤):</div>
+        <div class="drop-zones" id="dropZones">
+          <div class="drop-zone" data-order="1" data-correct="شوط الحقن"
+            ondragover="dragOver(event)" ondrop="dropItem(event,'stage1')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;">
+              <span style="color:var(--neon-orange);font-weight:700;">①</span>
+              <span class="dz-label">الشوط الأول...</span>
+            </div>
+            <div class="drop-zone-hint">💡 يُفتح صمام الحقن ويدخل مزيج الوقود والهواء، وينزل المكبس للأسفل</div>
+          </div>
+          <div class="drop-zone" data-order="2" data-correct="شوط الضغط"
+            ondragover="dragOver(event)" ondrop="dropItem(event,'stage1')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;">
+              <span style="color:var(--neon-orange);font-weight:700;">②</span>
+              <span class="dz-label">الشوط الثاني...</span>
+            </div>
+            <div class="drop-zone-hint">💡 تُغلق الصمامات ويصعد المكبس للأعلى ليضغط على مزيج الوقود والهواء</div>
+          </div>
+          <div class="drop-zone" data-order="3" data-correct="شوط الاشتعال"
+            ondragover="dragOver(event)" ondrop="dropItem(event,'stage1')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;">
+              <span style="color:var(--neon-orange);font-weight:700;">③</span>
+              <span class="dz-label">الشوط الثالث...</span>
+            </div>
+            <div class="drop-zone-hint">💡 تطلق شمعة الاشتعال شرارة فيشتعل المزيج ويتمدد دافعًا المكبس للأسفل بقوة</div>
+          </div>
+          <div class="drop-zone" data-order="4" data-correct="شوط العادم"
+            ondragover="dragOver(event)" ondrop="dropItem(event,'stage1')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;">
+              <span style="color:var(--neon-orange);font-weight:700;">④</span>
+              <span class="dz-label">الشوط الرابع...</span>
+            </div>
+            <div class="drop-zone-hint">💡 يُفتح صمام العادم ويصعد المكبس للأعلى دافعًا الغازات المحترقة خارجًا</div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="s1Progress" style="width:0%"></div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); text-align:center;" id="s1ProgLabel">0 / 4 أشواط</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2 — REFRIGERATION -->
+<div class="screen" id="stage2-screen">
+  <div class="stage-header">
+    <div>
+      <div class="stage-title">❄️ المرحلة ٢: إنقاذ الثلاجة</div>
+      <div style="font-size:13px; color:var(--text-muted);">رتّب دورة التبريد بالترتيب الصحيح</div>
+    </div>
+    <div class="stage-meta">
+      <div class="timer-display" id="timer2">02:30</div>
+      <div class="score-display" id="score2">⭐ 0</div>
+      <button class="nav-btn" onclick="showMap()">🗺️ الخريطة</button>
+    </div>
+  </div>
+
+  <div class="stage-content">
+    <div class="fridge-room">
+      <div class="fridge-visual">
+        <div class="ice-effect" id="iceEffect"></div>
+        <div style="font-size:16px; font-weight:700; color:var(--neon-blue); margin-bottom:12px;">نظام التبريد</div>
+
+        <div class="cycle-display" id="cycleDisplay">
+          <div class="cycle-node" id="cn1" style="opacity:0.3;">
+            ① <span id="cn1text">—</span>
+            <div class="cycle-node-hint" id="cn1hint"></div>
+          </div>
+          <div class="cycle-arrow">▼</div>
+          <div class="cycle-node" id="cn2" style="opacity:0.3;">
+            ② <span id="cn2text">—</span>
+            <div class="cycle-node-hint" id="cn2hint"></div>
+          </div>
+          <div class="cycle-arrow">▼</div>
+          <div class="cycle-node" id="cn3" style="opacity:0.3;">
+            ③ <span id="cn3text">—</span>
+            <div class="cycle-node-hint" id="cn3hint"></div>
+          </div>
+          <div class="cycle-arrow">▼</div>
+          <div class="cycle-node" id="cn4" style="opacity:0.3;">
+            ④ <span id="cn4text">—</span>
+            <div class="cycle-node-hint" id="cn4hint"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; font-size:13px; color:var(--text-muted); text-align:center;" id="fridgeStatus">
+          ⚠️ الثلاجة معطلة — رتب الدورة لإنقاذها
+        </div>
+      </div>
+
+      <div class="fridge-controls">
+        <div class="ctrl-title">🧊 مكونات دورة التبريد</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">اسحب كل مكون للخانة الصحيحة</div>
+
+        <div class="drag-items" id="fridgeDragItems">
+          <div class="drag-item" draggable="true" data-id="الضاغط" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">🔧</span>الضاغط
+          </div>
+          <div class="drag-item" draggable="true" data-id="المكثف" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">♨️</span>المكثف
+          </div>
+          <div class="drag-item" draggable="true" data-id="صمام التمدد" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">🔩</span>صمام التمدد
+          </div>
+          <div class="drag-item" draggable="true" data-id="المبخر" ondragstart="dragStart(event)" ondragend="dragEnd(event)">
+            <span class="item-icon">❄️</span>المبخر
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:700; color:var(--neon-blue); margin-top:8px;">ترتيب الدورة:</div>
+        <div class="drop-zones" id="fridgeDropZones">
+          <div class="drop-zone" data-order="1" data-correct="الضاغط" ondragover="dragOver(event)" ondrop="dropItem(event,'stage2')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:var(--neon-blue);font-weight:700;">①</span><span class="dz-label">الأول...</span></div>
+          </div>
+          <div class="drop-zone" data-order="2" data-correct="المكثف" ondragover="dragOver(event)" ondrop="dropItem(event,'stage2')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:var(--neon-blue);font-weight:700;">②</span><span class="dz-label">الثاني...</span></div>
+          </div>
+          <div class="drop-zone" data-order="3" data-correct="صمام التمدد" ondragover="dragOver(event)" ondrop="dropItem(event,'stage2')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:var(--neon-blue);font-weight:700;">③</span><span class="dz-label">الثالث...</span></div>
+          </div>
+          <div class="drop-zone" data-order="4" data-correct="المبخر" ondragover="dragOver(event)" ondrop="dropItem(event,'stage2')" ondragleave="dragLeave(event)">
+            <div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:var(--neon-blue);font-weight:700;">④</span><span class="dz-label">الرابع...</span></div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="s2Progress" style="width:0%"></div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); text-align:center;" id="s2ProgLabel">0 / 4 مكونات</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3 — HEAT TRANSFER -->
+<div class="screen" id="stage3-screen">
+  <div class="stage-header">
+    <div>
+      <div class="stage-title">🌡️ المرحلة ٣: انتقال الحرارة</div>
+      <div style="font-size:13px; color:var(--text-muted);">اختر طريقة انتقال الحرارة الصحيحة قبل انتهاء الوقت</div>
+    </div>
+    <div class="stage-meta">
+      <div class="timer-display" id="timer3">00:12</div>
+      <div class="score-display" id="score3">⭐ 0</div>
+      <button class="nav-btn" onclick="showMap()">🗺️ الخريطة</button>
+    </div>
+  </div>
+
+  <div class="stage-content">
+    <div class="heat-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="font-size:15px; color:var(--text-muted);">السؤال <span class="neon-orange" id="qNum">1</span> من <span>5</span></div>
+        <div class="progress-bar-wrap" style="flex:1; min-width:150px; max-width:300px;">
+          <div class="progress-bar-fill" id="s3Progress" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="scenario-card glass-card" id="scenarioCard">
+        <div class="scenario-anim" id="scenarioIcon">🍳</div>
+        <div class="scenario-text" id="scenarioText">يُسخَّن مقبض المقلاة المعدنية عند وضعها على النار</div>
+        <div class="scenario-detail" id="scenarioDetail">كيف تنتقل الحرارة هنا؟</div>
+      </div>
+
+      <div class="heat-choices">
+        <div class="heat-choice" onclick="answerHeat('توصيل')">
+          <span class="choice-icon">🔩</span>
+          <div class="choice-name neon-orange">التوصيل</div>
+          <div class="choice-desc">انتقال الحرارة عبر المادة الصلبة</div>
+        </div>
+        <div class="heat-choice" onclick="answerHeat('حمل')">
+          <span class="choice-icon">🌊</span>
+          <div class="choice-name neon-blue">الحمل</div>
+          <div class="choice-desc">انتقال الحرارة عبر السوائل والغازات</div>
+        </div>
+        <div class="heat-choice" onclick="answerHeat('إشعاع')">
+          <span class="choice-icon">☀️</span>
+          <div class="choice-name neon-purple">الإشعاع</div>
+          <div class="choice-desc">انتقال الحرارة عبر الأمواج الكهرومغناطيسية</div>
+        </div>
+      </div>
+
+      <div id="heatFeedback" style="text-align:center; font-size:16px; font-weight:700; min-height:30px; transition:all 0.3s;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 4 — BOSS -->
+<div class="screen" id="stage4-screen">
+  <div class="stage-header">
+    <div>
+      <div class="stage-title">🌋 المرحلة الأخيرة: الوحش الحراري</div>
+      <div style="font-size:13px; color:var(--neon-red);">أجب بسرعة لإيقاف الوحش!</div>
+    </div>
+    <div class="stage-meta">
+      <div class="timer-display" id="timer4">01:30</div>
+      <div class="score-display" id="score4">⭐ 0</div>
+      <button class="nav-btn" onclick="showMap()">🗺️ الخريطة</button>
+    </div>
+  </div>
+
+  <div class="stage-content">
+    <div class="boss-arena">
+      <div class="boss-visual">
+        <div class="boss-attacks" id="bossAttacks"></div>
+        <div class="boss-entity" id="bossEntity">🔥</div>
+
+        <div class="boss-hp" style="width:100%; max-width:280px;">
+          <div class="boss-hp-label">
+            <span style="font-size:13px; font-weight:700; color:var(--neon-red);">💀 الوحش الحراري</span>
+            <span id="bossHPVal" style="font-size:13px; color:var(--neon-red);">100%</span>
+          </div>
+          <div class="boss-hp-bar">
+            <div class="boss-hp-fill" id="bossHP" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div class="player-hp" style="width:100%; max-width:280px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px;">
+            <span style="font-weight:700; color:var(--neon-green);">🛡️ مهندس الطاقة</span>
+            <span id="playerHPVal" style="color:var(--neon-green);">100%</span>
+          </div>
+          <div class="player-hp-bar">
+            <div class="player-hp-fill" id="playerHP" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; color:var(--text-muted); text-align:center;" id="bossStatusMsg">
+          استعد للمعركة...
+        </div>
+      </div>
+
+      <div class="boss-question glass-card">
+        <div style="font-size:13px; color:var(--neon-purple); font-weight:700;" id="bossQNum">السؤال ١ من ٥</div>
+        <div class="boss-q-text" id="bossQText">جارٍ تحميل السؤال...</div>
+        <div class="boss-answers" id="bossAnswers"></div>
+        <div class="boss-hint-box" id="bossHintBox"></div>
+        <div id="bossFeedback" style="font-size:14px; font-weight:700; min-height:24px; text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WIN SCREEN -->
+<div class="screen" id="win-screen">
+  <div class="win-trophy">🏆</div>
+  <h2 class="win-title neon-orange">أنقذت المدينة!</h2>
+  <div style="color:var(--text-muted); font-size:16px;">مهندس الطاقة نجح في مهمته</div>
+  <div class="win-score neon-blue" id="winScore">0</div>
+  <div style="color:var(--text-muted); font-size:14px;">نقطة</div>
+  <div class="win-details glass-card" style="padding:20px; max-width:420px; width:90%;">
+    <div class="win-stat">
+      <div class="win-stat-val neon-green" id="winTime">--</div>
+      <div class="win-stat-label">⏱️ الوقت</div>
+    </div>
+    <div class="win-stat">
+      <div class="win-stat-val neon-purple" id="winAccuracy">--</div>
+      <div class="win-stat-label">🎯 الدقة</div>
+    </div>
+    <div class="win-stat">
+      <div class="win-stat-val neon-orange" id="winLevel">--</div>
+      <div class="win-stat-label">🏅 المستوى</div>
+    </div>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+    <button class="btn-primary" onclick="restartGame()">🔄 العب مرة أخرى</button>
+    <button class="btn-secondary" onclick="showTeacher()">📊 النتائج</button>
+  </div>
+  <div style="margin-top:16px; font-size:13px; color:var(--text-muted);">فكرة وإعداد: <span style="color:var(--neon-blue); font-weight:700;">أ. عمار العوض</span> | مادة العلوم — الصف الثاني المتوسط</div>
+</div>
+
+<!-- TEACHER PANEL -->
+<div class="screen" id="teacher-screen">
+  <div class="panel-header" style="padding:24px 24px 0;">
+    <div>
+      <div class="panel-title">📊 لوحة <span class="neon-blue">المعلم</span></div>
+      <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">أ. عمار العوض | مادة العلوم — الصف الثاني المتوسط</div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-primary" style="font-size:14px; padding:10px 20px;" onclick="exportResults()">⬇️ تصدير النتائج</button>
+      <button class="btn-secondary" style="font-size:14px;" onclick="showScreen('home-screen')">🏠 الرئيسية</button>
+    </div>
+  </div>
+
+  <div style="padding:20px 24px;">
+    <div class="stats-bar" style="justify-content:flex-start; margin-bottom:20px;" id="teacherStats">
+      <div class="stat-item"><div class="stat-val neon-blue" id="t-total">0</div><div class="stat-label">إجمالي الطلاب</div></div>
+      <div class="stat-item"><div class="stat-val neon-green" id="t-completed">0</div><div class="stat-label">أكملوا اللعبة</div></div>
+      <div class="stat-item"><div class="stat-val neon-orange" id="t-avg">0</div><div class="stat-label">متوسط النقاط</div></div>
+    </div>
+
+    <div style="overflow-x:auto; border-radius:14px; border:1px solid rgba(0,212,255,0.2);">
+      <table class="teacher-table" id="teacherTable">
+        <thead>
+          <tr>
+            <th>الترتيب</th>
+            <th>اسم الطالب</th>
+            <th>النقاط</th>
+            <th>الدقة</th>
+            <th>المراحل</th>
+            <th>الوقت</th>
+            <th>الحالة</th>
+            <th>حذف</th>
+          </tr>
+        </thead>
+        <tbody id="teacherBody">
+          <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:30px;">لا توجد بيانات بعد — ابدأ اللعب أولاً</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK OVERLAY -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-box glass-card">
+    <span class="feedback-icon" id="fbIcon">✅</span>
+    <div class="feedback-title" id="fbTitle">ممتاز!</div>
+    <div class="feedback-desc" id="fbDesc">الإجابة صحيحة</div>
+    <button class="btn-primary" id="fbBtn" onclick="closeFeedback()">متابعة ⟶</button>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div id="pwModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+  <div style="background:rgba(5,15,40,0.97);border:2px solid rgba(0,212,255,0.35);border-radius:24px;padding:36px 32px;width:min(400px,90vw);text-align:center;box-shadow:0 0 60px rgba(0,212,255,0.2);">
+    <div style="font-size:48px;margin-bottom:10px;">🔐</div>
+    <div style="font-size:20px;font-weight:800;color:#e8f4ff;margin-bottom:6px;">لوحة المعلم</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:22px;">أ. عمار العوض | مادة العلوم — الصف الثاني المتوسط</div>
+    <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px;text-align:right;">كلمة المرور:</div>
+    <input id="pwInput" type="password" placeholder="أدخل كلمة المرور..."
+      style="width:100%;padding:13px 18px;background:rgba(0,20,50,0.8);border:2px solid rgba(0,212,255,0.3);border-radius:12px;color:white;font-size:16px;font-family:inherit;outline:none;text-align:center;margin-bottom:8px;"
+      onkeydown="if(event.key==='Enter')checkTeacherPassword()">
+    <div id="pwError" style="color:#ff2244;font-size:13px;min-height:20px;margin-bottom:10px;"></div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="checkTeacherPassword()" style="flex:1;padding:13px;background:linear-gradient(135deg,#00d4ff,#b44fff);border:none;border-radius:12px;color:white;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;">دخول ✓</button>
+      <button onclick="document.getElementById('pwModal').style.display='none'" style="padding:13px 18px;background:rgba(255,255,255,0.07);border:1px solid rgba(0,212,255,0.2);border-radius:12px;color:#7aa0c0;font-size:15px;cursor:pointer;font-family:inherit;">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// BACKGROUND CANVAS
+// ══════════════════════════════════
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], time = 0;
+
+function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+for (let i = 0; i < 120; i++) {
+  stars.push({ x: Math.random(), y: Math.random(), r: Math.random()*1.5+0.3, pulse: Math.random()*Math.PI*2, speed: Math.random()*0.002+0.001 });
+}
+
+function spawnParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const colors = ['#00d4ff','#ff6b00','#b44fff','#00ff88'];
+  const c = colors[Math.floor(Math.random()*colors.length)];
+  const size = Math.random()*4+2;
+  p.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;background:${c};box-shadow:0 0 6px ${c};animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*3}s;opacity:0;`;
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 12000);
+}
+setInterval(spawnParticle, 800);
+
+function drawBg() {
+  ctx.clearRect(0, 0, W, H);
+  const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.8);
+  grad.addColorStop(0, '#080f25'); grad.addColorStop(0.5, '#050a18'); grad.addColorStop(1, '#030710');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,255,0.04)'; ctx.lineWidth = 1;
+  const gridSize = 80;
+  for (let x = 0; x < W; x += gridSize) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += gridSize) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  stars.forEach(s => {
+    const alpha = 0.3 + 0.5 * Math.sin(s.pulse + time * s.speed * 100);
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(180,220,255,${alpha})`; ctx.fill();
+  });
+  const scanY = ((time * 30) % H);
+  const scanGrad = ctx.createLinearGradient(0, scanY-2, 0, scanY+2);
+  scanGrad.addColorStop(0, 'transparent'); scanGrad.addColorStop(0.5, 'rgba(0,212,255,0.08)'); scanGrad.addColorStop(1, 'transparent');
+  ctx.fillStyle = scanGrad; ctx.fillRect(0, scanY-2, W, 4);
+  time += 0.016;
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ══════════════════════════════════
+// PISTON ANIMATION IN SVG
+// ══════════════════════════════════
+let pistonAngle = 0;
+let pistonRunning = false;
+function animatePiston() {
+  if (!pistonRunning) return;
+  pistonAngle += 0.05;
+  const piston = document.getElementById('svgPiston');
+  const rod = document.getElementById('svgPistonRod');
+  const crank = document.getElementById('svgCrank');
+  if (!piston) { requestAnimationFrame(animatePiston); return; }
+  const stroke = 25;
+  const cy = 100 + stroke * Math.sin(pistonAngle);
+  piston.setAttribute('y', cy);
+  rod.setAttribute('y1', cy + 22);
+  // Spark flash
+  const spark = document.getElementById('svgSparkFlash');
+  if (spark) spark.setAttribute('opacity', Math.sin(pistonAngle * 2) > 0.8 ? '0.9' : '0');
+  requestAnimationFrame(animatePiston);
+}
+
+// ══════════════════════════════════
+// GAME STATE
+// ══════════════════════════════════
+const state = {
+  playerName: '', character: 'fire', score: 0,
+  totalAnswers: 0, correctAnswers: 0,
+  completedStages: [], stageStartTime: null, gameStartTime: null,
+  timerInterval: null, timerSeconds: 0, currentDragItem: null,
+  stage1Correct: 0, stage2Correct: 0,
+  stage3QIndex: 0, stage3Correct: 0,
+  bossHP: 100, playerHP: 100, bossQIndex: 0, bossCorrect: 0,
+};
+
+// ══════════════════════════════════
+// SOUND
+// ══════════════════════════════════
+let audioCtx, musicOn = false, musicOscillators = [];
+
+function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+function playSound(type) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === 'success') { osc.frequency.setValueAtTime(440,audioCtx.currentTime); osc.frequency.setValueAtTime(880,audioCtx.currentTime+0.1); gain.gain.setValueAtTime(0.2,audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.4); osc.start(); osc.stop(audioCtx.currentTime+0.4); }
+    else if (type === 'error') { osc.frequency.setValueAtTime(200,audioCtx.currentTime); gain.gain.setValueAtTime(0.2,audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.3); osc.type='sawtooth'; osc.start(); osc.stop(audioCtx.currentTime+0.3); }
+    else if (type === 'win') { [440,550,660,880].forEach((f,i) => { const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=f; g.gain.setValueAtTime(0.15,audioCtx.currentTime+i*0.15); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.15+0.3); o.start(audioCtx.currentTime+i*0.15); o.stop(audioCtx.currentTime+i*0.15+0.3); }); }
+    else if (type === 'click') { osc.frequency.value=600; gain.gain.setValueAtTime(0.05,audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.1); osc.start(); osc.stop(audioCtx.currentTime+0.1); }
+  } catch(e) {}
+}
+
+document.getElementById('musicBtn').addEventListener('click', () => {
+  initAudio(); musicOn = !musicOn;
+  document.getElementById('musicBtn').textContent = musicOn ? '🔇' : '🎵';
+  if (!musicOn) { musicOscillators.forEach(o => { try{o.stop();}catch(e){} }); musicOscillators = []; }
+  else { playBgMusic(); }
+});
+
+function playBgMusic() {
+  if (!musicOn || !audioCtx) return;
+  const notes = [130.8, 146.8, 164.8, 196, 220, 246.9];
+  let i = 0;
+  function playNote() {
+    if (!musicOn) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.frequency.value = notes[i % notes.length]; osc.type = 'sine';
+    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.8);
+    musicOscillators.push(osc); i++;
+    setTimeout(playNote, 500);
+  }
+  playNote();
+}
+
+// ══════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  playSound('click');
+}
+
+function startGame() {
+  const name = document.getElementById('playerName').value.trim();
+  if (!name) {
+    document.getElementById('playerName').focus();
+    document.getElementById('playerName').style.borderColor = 'var(--neon-red)';
+    setTimeout(() => document.getElementById('playerName').style.borderColor = '', 1500);
+    return;
+  }
+  state.playerName = name; state.score = 0; state.completedStages = [];
+  state.gameStartTime = Date.now(); state.totalAnswers = 0; state.correctAnswers = 0;
+  document.getElementById('mapPlayerGreet').textContent = `مرحباً ${name} — أنقذ المدينة! 🚀`;
+  document.getElementById('mapScore').textContent = '0';
+  document.getElementById('mapCompleted').textContent = '0/4';
+  updateHomeStats();
+  showScreen('map-screen');
+}
+
+function selectChar(el, char) {
+  document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected'); state.character = char; playSound('click');
+}
+
+function showMap() {
+  clearTimer(); pistonRunning = false;
+  document.getElementById('mapScore').textContent = state.score;
+  document.getElementById('mapCompleted').textContent = `${state.completedStages.length}/4`;
+  showScreen('map-screen');
+}
+
+function enterZone(n) {
+  if (n > 1 && !state.completedStages.includes(n-1)) {
+    showFeedback('🔒','مغلق','أكمل المرحلة السابقة أولاً!','حسناً'); return;
+  }
+  playSound('click'); clearTimer();
+  if (n === 1) startStage1();
+  else if (n === 2) startStage2();
+  else if (n === 3) startStage3();
+  else if (n === 4) startStage4();
+}
+
+// ══════════════════════════════════
+// TIMER
+// ══════════════════════════════════
+function startTimer(displayId, seconds, onExpire) {
+  clearTimer(); state.timerSeconds = seconds;
+  const el = document.getElementById(displayId);
+  state.timerInterval = setInterval(() => {
+    state.timerSeconds--;
+    const m = Math.floor(state.timerSeconds / 60);
+    const s = state.timerSeconds % 60;
+    el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.classList.toggle('urgent', state.timerSeconds <= 15);
+    if (state.timerSeconds <= 0) { clearTimer(); onExpire && onExpire(); }
+  }, 1000);
+}
+function clearTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
+
+// ══════════════════════════════════
+// DRAG & DROP
+// ══════════════════════════════════
+function dragStart(e) { state.currentDragItem = e.target; e.target.classList.add('dragging'); e.dataTransfer.setData('text/plain', e.target.dataset.id); }
+function dragEnd(e) { e.target.classList.remove('dragging'); }
+function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function dropItem(e, stage) {
+  e.preventDefault();
+  const zone = e.currentTarget;
+  zone.classList.remove('drag-over');
+  const itemId = e.dataTransfer.getData('text/plain');
+  const correct = zone.dataset.correct;
+
+  if (zone.classList.contains('filled')) return;
+
+  state.totalAnswers++;
+  if (itemId === correct) {
+    state.correctAnswers++;
+    zone.classList.add('filled', 'correct');
+    const hint = zone.querySelector('.drop-zone-hint');
+    if (hint) hint.style.display = 'block';
+    const label = zone.querySelector('.dz-label');
+    if (label) label.innerHTML = `<span style="color:var(--neon-green);font-weight:700;font-size:16px;">✅</span> ${itemId}`;
+    state.score += 50;
+    playSound('success');
+
+    if (stage === 'stage1') {
+      state.stage1Correct++;
+      updateEngineVisual();
+      document.getElementById('s1Progress').style.width = (state.stage1Correct/4*100)+'%';
+      document.getElementById('s1ProgLabel').textContent = `${state.stage1Correct} / 4 أشواط`;
+      document.getElementById('score1').textContent = `⭐ ${state.score}`;
+      if (state.stage1Correct === 4) setTimeout(() => completeStage(1), 600);
+    } else if (stage === 'stage2') {
+      state.stage2Correct++;
+      updateFridgeVisual();
+      document.getElementById('s2Progress').style.width = (state.stage2Correct/4*100)+'%';
+      document.getElementById('s2ProgLabel').textContent = `${state.stage2Correct} / 4 مكونات`;
+      document.getElementById('score2').textContent = `⭐ ${state.score}`;
+      if (state.stage2Correct === 4) setTimeout(() => completeStage(2), 600);
+    }
+  } else {
+    zone.classList.add('wrong');
+    playSound('error');
+    setTimeout(() => zone.classList.remove('wrong'), 500);
+    state.score = Math.max(0, state.score - 10);
+  }
+}
+
+// ══════════════════════════════════
+// STAGE 1 — ENGINE
+// ══════════════════════════════════
+function startStage1() {
+  state.stage1Correct = 0; state.stageStartTime = Date.now();
+  pistonRunning = false;
+  document.querySelectorAll('#dropZones .drop-zone').forEach((z,i) => {
+    z.classList.remove('filled','correct','wrong');
+    const labels = ['الشوط الأول...','الشوط الثاني...','الشوط الثالث...','الشوط الرابع...'];
+    const nums = ['①','②','③','④'];
+    const colors = ['var(--neon-orange)','var(--neon-orange)','var(--neon-orange)','var(--neon-orange)'];
+    z.innerHTML = `<div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:${colors[i]};font-weight:700;">${nums[i]}</span><span class="dz-label">${labels[i]}</span></div><div class="drop-zone-hint" style="display:none;">${z.querySelector('.drop-zone-hint') ? z.querySelector('.drop-zone-hint').textContent : ''}</div>`;
+  });
+  // Restore hints
+  const hints = [
+    '💡 يُفتح صمام الحقن ويدخل مزيج الوقود والهواء، وينزل المكبس للأسفل',
+    '💡 تُغلق الصمامات ويصعد المكبس للأعلى ليضغط على مزيج الوقود والهواء',
+    '💡 تطلق شمعة الاشتعال شرارة فيشتعل المزيج ويتمدد دافعًا المكبس للأسفل بقوة',
+    '💡 يُفتح صمام العادم ويصعد المكبس للأعلى دافعًا الغازات المحترقة خارجًا'
+  ];
+  document.querySelectorAll('#dropZones .drop-zone').forEach((z,i) => {
+    const h = z.querySelector('.drop-zone-hint');
+    if (h) { h.textContent = hints[i]; h.style.display = 'none'; }
+  });
+  document.getElementById('s1Progress').style.width = '0%';
+  document.getElementById('s1ProgLabel').textContent = '0 / 4 أشواط';
+  document.getElementById('score1').textContent = `⭐ ${state.score}`;
+  document.getElementById('engineStatus').textContent = '⚠️ المحرك متوقف — رتب الأشواط لتشغيله';
+  setEngineOff();
+  showScreen('stage1-screen');
+  startTimer('timer1', 150, () => timeOut(1));
+}
+
+function setEngineOff() {
+  ['gear1','gear2'].forEach(id => document.getElementById(id)?.classList.add('stopped'));
+  document.getElementById('tempFill').style.width = '20%';
+  document.getElementById('tempVal').textContent = '120°C';
+  document.getElementById('tempVal').className = 'temp-value neon-blue';
+}
+
+function updateEngineVisual() {
+  const pct = state.stage1Correct / 4;
+  const temp = Math.round(120 + pct * 280);
+  document.getElementById('tempFill').style.width = (pct*100)+'%';
+  document.getElementById('tempVal').textContent = temp + '°C';
+  if (pct >= 0.75) {
+    document.getElementById('tempVal').className = 'temp-value neon-orange';
+    ['gear1','gear2'].forEach(id => document.getElementById(id)?.classList.remove('stopped'));
+    pistonRunning = true;
+    animatePiston();
+    document.getElementById('engineStatus').textContent = '✅ المحرك يعمل! الطاقة تتدفق...';
+  } else if (pct >= 0.5) {
+    document.getElementById('tempVal').className = 'temp-value neon-orange';
+    document.getElementById('engineStatus').textContent = '⚙️ جارٍ تشغيل المحرك...';
+  }
+}
+
+// ══════════════════════════════════
+// STAGE 2 — REFRIGERATION
+// ══════════════════════════════════
+const fridgeHints = [
+  'يضغط غاز التبريد برفع ضغطه ودرجة حرارته ليتحول إلى غاز ساخن.',
+  'يُبرَّد الغاز الساخن ويتكثف ليتحول إلى سائل مع طرد الحرارة للخارج.',
+  'يمر السائل عبر الصمام فينخفض ضغطه ودرجة حرارته بشكل مفاجئ.',
+  'يمتص السائل البارد الحرارة من داخل الثلاجة ويتبخر مجدداً.'
+];
+
+function startStage2() {
+  state.stage2Correct = 0; state.stageStartTime = Date.now();
+  document.querySelectorAll('#fridgeDropZones .drop-zone').forEach((z,i) => {
+    z.classList.remove('filled','correct','wrong');
+    const labels = ['الأول...','الثاني...','الثالث...','الرابع...'];
+    const nums = ['①','②','③','④'];
+    z.innerHTML = `<div style="display:flex;align-items:center;gap:8px;width:100%;"><span style="color:var(--neon-blue);font-weight:700;">${nums[i]}</span><span class="dz-label">${labels[i]}</span></div>`;
+  });
+  document.getElementById('s2Progress').style.width = '0%';
+  document.getElementById('s2ProgLabel').textContent = '0 / 4 مكونات';
+  document.getElementById('score2').textContent = `⭐ ${state.score}`;
+  document.getElementById('fridgeStatus').textContent = '⚠️ الثلاجة معطلة — رتب الدورة لإنقاذها';
+  document.getElementById('iceEffect').classList.remove('active');
+  ['cn1','cn2','cn3','cn4'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.style.opacity = '0.3'; el.classList.remove('active-node','hot','cold');
+    const t = document.getElementById(id+'text'); if (t) t.textContent = '—';
+    const h = document.getElementById(id+'hint'); if (h) h.textContent = '';
+  });
+  showScreen('stage2-screen');
+  startTimer('timer2', 150, () => timeOut(2));
+}
+
+function updateFridgeVisual() {
+  const nodes = ['cn1','cn2','cn3','cn4'];
+  const labels = ['الضاغط','المكثف','صمام التمدد','المبخر'];
+  const types = ['hot','hot','','cold'];
+
+  for (let i = 0; i < state.stage2Correct; i++) {
+    const el = document.getElementById(nodes[i]);
+    el.style.opacity = '1';
+    el.classList.add('active-node');
+    if (types[i]) el.classList.add(types[i]);
+    const t = document.getElementById(nodes[i]+'text');
+    if (t) t.textContent = labels[i];
+    const h = document.getElementById(nodes[i]+'hint');
+    if (h) { h.textContent = fridgeHints[i]; h.style.display = 'block'; }
+  }
+  document.getElementById('score2').textContent = `⭐ ${state.score}`;
+  if (state.stage2Correct === 4) {
+    document.getElementById('iceEffect').classList.add('active');
+    document.getElementById('fridgeStatus').textContent = '✅ الثلاجة تعمل! التبريد يسري...';
+  }
+}
+
+// ══════════════════════════════════
+// STAGE 3 — HEAT TRANSFER
+// ══════════════════════════════════
+const heatScenarios = [
+  { icon:'🍳', text:'يُسخَّن مقبض المقلاة المعدنية عند وضعها على النار', detail:'الحرارة تنتقل خلال المعدن الصلب', answer:'توصيل', explain:'✅ صحيح! هذا توصيل حراري — تنتقل الحرارة خلال المادة الصلبة (المعدن) من جزيء إلى آخر.' },
+  { icon:'☕', text:'يرتفع الهواء الساخن فوق الشمعة المشتعلة', detail:'لاحظ حركة الهواء', answer:'حمل', explain:'✅ صحيح! هذا حمل حراري — ينتقل الهواء الساخن من السطح الساخن إلى الأعلى حاملاً الطاقة معه.' },
+  { icon:'🌞', text:'تشعر بدفء الشمس رغم أنها بعيدة جداً', detail:'لا يوجد هواء بين الشمس والأرض في الفضاء', answer:'إشعاع', explain:'✅ صحيح! هذا إشعاع حراري — تنتقل الطاقة عبر الأمواج الكهرومغناطيسية حتى في الفراغ.' },
+  { icon:'🏊', text:'الماء الساخن في أسفل القدر يصعد والبارد ينزل', detail:'التيارات الحرارية في السوائل', answer:'حمل', explain:'✅ صحيح! هذا حمل حراري — السائل الساخن يصعد والبارد ينزل مكونًا تيارات حرارية.' },
+  { icon:'🔌', text:'يسخن سلك النحاس عند مرور التيار الكهربائي', detail:'السلك الموصل يتحمل الحرارة', answer:'توصيل', explain:'✅ صحيح! هذا توصيل حراري — الحرارة تنتقل خلال السلك المعدني من جزيء لآخر.' },
+];
+
+function startStage3() {
+  state.stage3QIndex = 0; state.stage3Correct = 0; state.stageStartTime = Date.now();
+  document.getElementById('score3').textContent = `⭐ ${state.score}`;
+  document.getElementById('s3Progress').style.width = '0%';
+  document.getElementById('heatFeedback').textContent = '';
+  showScreen('stage3-screen');
+  loadHeatQuestion();
+}
+
+function loadHeatQuestion() {
+  if (state.stage3QIndex >= heatScenarios.length) { completeStage(3); return; }
+  const q = heatScenarios[state.stage3QIndex];
+  document.getElementById('qNum').textContent = state.stage3QIndex + 1;
+  document.getElementById('scenarioIcon').textContent = q.icon;
+  document.getElementById('scenarioText').textContent = q.text;
+  document.getElementById('scenarioDetail').textContent = q.detail;
+  document.getElementById('heatFeedback').textContent = '';
+  document.querySelectorAll('.heat-choice').forEach(c => c.classList.remove('correct-ans','wrong-ans'));
+  clearTimer();
+  startTimer('timer3', 12, () => {
+    document.getElementById('heatFeedback').innerHTML = `<span style="color:var(--neon-red)">⏰ انتهى الوقت! الإجابة: ${heatScenarios[state.stage3QIndex] ? heatScenarios[state.stage3QIndex].answer : ''}</span>`;
+    state.totalAnswers++;
+    state.stage3QIndex++;
+    document.getElementById('s3Progress').style.width = (state.stage3QIndex/5*100)+'%';
+    setTimeout(() => { loadHeatQuestion(); }, 1800);
+  });
+}
+
+function answerHeat(choice) {
+  clearTimer();
+  const q = heatScenarios[state.stage3QIndex];
+  state.totalAnswers++;
+  const btns = document.querySelectorAll('.heat-choice');
+  if (choice === q.answer) {
+    state.correctAnswers++; state.stage3Correct++; state.score += 80;
+    document.getElementById('heatFeedback').innerHTML = `<span class="neon-green">${q.explain}</span>`;
+    btns.forEach(b => { if (b.querySelector('.choice-name').textContent.trim() === choice) b.classList.add('correct-ans'); });
+    playSound('success');
+  } else {
+    document.getElementById('heatFeedback').innerHTML = `<span class="neon-red">❌ خطأ! الإجابة الصحيحة: ${q.answer}</span>`;
+    btns.forEach(b => { if (b.querySelector('.choice-name').textContent.trim() === choice) b.classList.add('wrong-ans'); });
+    playSound('error');
+    state.score = Math.max(0, state.score - 10);
+  }
+  document.getElementById('score3').textContent = `⭐ ${state.score}`;
+  state.stage3QIndex++;
+  document.getElementById('s3Progress').style.width = (state.stage3QIndex/5*100)+'%';
+  setTimeout(() => {
+    if (state.stage3QIndex >= heatScenarios.length) completeStage(3);
+    else loadHeatQuestion();
+  }, 2000);
+}
+
+// ══════════════════════════════════
+// STAGE 4 — BOSS
+// ══════════════════════════════════
+const bossQuestions = [
+  {
+    q:'ما نوع الطاقة التي ينتجها المحرك الحراري من الطاقة الحرارية؟',
+    opts:['طاقة ضوئية','طاقة ميكانيكية','طاقة كيميائية','طاقة صوتية'],
+    ans:1,
+    explain:'✅ المحرك الحراري يحول الطاقة الحرارية إلى طاقة ميكانيكية.',
+    hint:'💡 الطاقة الميكانيكية هي مجموع طاقة الحركة وطاقة الوضع لجسم ما.'
+  },
+  {
+    q:'ما الاسم العلمي لانتقال الحرارة عبر الأمواج دون وسط مادي؟',
+    opts:['التوصيل','الحمل','الإشعاع','الاحتكاك'],
+    ans:2,
+    explain:'✅ الإشعاع ينتقل عبر الأمواج الكهرومغناطيسية حتى في الفراغ.',
+    hint:'💡 الإشعاع لا يحتاج إلى وسط مادي — ولهذا تصلنا حرارة الشمس عبر الفضاء.'
+  },
+  {
+    q:'ما ترتيب أشواط المحرك الصحيح؟',
+    opts:['الضغط ← الحقن ← الاشتعال ← العادم','الحقن ← الضغط ← الاشتعال ← العادم','الاشتعال ← الحقن ← الضغط ← العادم','الحقن ← الاشتعال ← الضغط ← العادم'],
+    ans:1,
+    explain:'✅ الترتيب الصحيح: الحقن ← الضغط ← الاشتعال ← العادم.',
+    hint:'💡 تذكر: المزيج يدخل أولاً، ثم يُضغط، ثم يشتعل ويدفع المكبس، ثم تخرج الغازات.'
+  },
+  {
+    q:'ما الجهاز الذي يضغط غاز التبريد في الثلاجة؟',
+    opts:['المبخر','المكثف','الضاغط','صمام التمدد'],
+    ans:2,
+    explain:'✅ الضاغط يضغط غاز التبريد ليرفع ضغطه ودرجة حرارته.',
+    hint:'💡 الضاغط هو "قلب" دورة التبريد — يُعيد تشغيل الدورة بالضغط على الغاز.'
+  },
+  {
+    q:'يُسمى انتقال الحرارة عبر الجوامد بـ؟',
+    opts:['الحمل','الإشعاع','التوصيل','التبخر'],
+    ans:2,
+    explain:'✅ التوصيل هو انتقال الحرارة عبر المواد الصلبة من جزيء لآخر.',
+    hint:'💡 المعادن موصلات جيدة للحرارة بسبب كثافة الجزيئات وحرية الإلكترونات فيها.'
+  },
+];
+
+function startStage4() {
+  state.bossHP = 100; state.playerHP = 100; state.bossQIndex = 0; state.bossCorrect = 0;
+  state.stageStartTime = Date.now();
+  document.getElementById('bossHP').style.width = '100%';
+  document.getElementById('playerHP').style.width = '100%';
+  document.getElementById('bossHPVal').textContent = '100%';
+  document.getElementById('playerHPVal').textContent = '100%';
+  document.getElementById('score4').textContent = `⭐ ${state.score}`;
+  document.getElementById('bossStatusMsg').textContent = 'استعد للمعركة...';
+  document.getElementById('bossHintBox').classList.remove('show');
+  showScreen('stage4-screen');
+  setTimeout(() => loadBossQuestion(), 800);
+  startTimer('timer4', 90, () => {
+    document.getElementById('bossStatusMsg').textContent = '⏰ انتهى الوقت!';
+    setTimeout(() => completeStage(4), 1500);
+  });
+}
+
+function loadBossQuestion() {
+  if (state.bossQIndex >= bossQuestions.length) { clearTimer(); completeStage(4); return; }
+  const q = bossQuestions[state.bossQIndex];
+  document.getElementById('bossQNum').textContent = `السؤال ${state.bossQIndex+1} من ${bossQuestions.length}`;
+  document.getElementById('bossQText').textContent = q.q;
+  document.getElementById('bossFeedback').textContent = '';
+  document.getElementById('bossHintBox').classList.remove('show');
+  const container = document.getElementById('bossAnswers');
+  container.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'boss-answer';
+    btn.textContent = opt;
+    btn.onclick = () => answerBoss(i, btn);
+    container.appendChild(btn);
+  });
+}
+
+function answerBoss(i, btn) {
+  const q = bossQuestions[state.bossQIndex];
+  state.totalAnswers++;
+  document.querySelectorAll('.boss-answer').forEach(b => b.onclick = null);
+
+  // Show hint
+  const hintBox = document.getElementById('bossHintBox');
+  hintBox.textContent = q.hint;
+  hintBox.classList.add('show');
+
+  if (i === q.ans) {
+    state.correctAnswers++; state.bossCorrect++; state.score += 120;
+    btn.classList.add('b-correct');
+    state.bossHP = Math.max(0, state.bossHP - 20);
+    document.getElementById('bossHP').style.width = state.bossHP+'%';
+    document.getElementById('bossHPVal').textContent = state.bossHP+'%';
+    document.getElementById('bossFeedback').innerHTML = `<span class="neon-green">${q.explain}</span>`;
+    document.getElementById('bossStatusMsg').textContent = '💥 ضربة ناجحة!';
+    playSound('success');
+    if (state.bossHP <= 0) { clearTimer(); setTimeout(() => completeStage(4), 800); return; }
+  } else {
+    btn.classList.add('b-wrong');
+    // Highlight correct answer
+    document.querySelectorAll('.boss-answer')[q.ans].classList.add('b-correct');
+    state.playerHP = Math.max(0, state.playerHP - 20);
+    document.getElementById('playerHP').style.width = state.playerHP+'%';
+    document.getElementById('playerHPVal').textContent = state.playerHP+'%';
+    document.getElementById('bossFeedback').innerHTML = `<span class="neon-red">❌ خطأ! الإجابة: ${q.opts[q.ans]}</span>`;
+    document.getElementById('bossStatusMsg').textContent = '🔥 تلقيت ضربة!';
+    playSound('error');
+    spawnFireball();
+    state.score = Math.max(0, state.score - 15);
+    if (state.playerHP <= 0) { clearTimer(); setTimeout(() => completeStage(4), 800); return; }
+  }
+  document.getElementById('score4').textContent = `⭐ ${state.score}`;
+  document.getElementById('bossEntity').style.filter = i === q.ans ? 'hue-rotate(180deg) drop-shadow(0 0 30px rgba(0,212,255,0.8))' : 'drop-shadow(0 0 40px rgba(255,34,68,0.9))';
+  setTimeout(() => { document.getElementById('bossEntity').style.filter = ''; }, 500);
+
+  state.bossQIndex++;
+  setTimeout(() => loadBossQuestion(), 2500);
+}
+
+function spawnFireball() {
+  const el = document.createElement('div');
+  el.className = 'fire-ball';
+  el.textContent = ['🔥','💥','☄️'][Math.floor(Math.random()*3)];
+  document.getElementById('bossAttacks').appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
+// ══════════════════════════════════
+// STAGE COMPLETE
+// ══════════════════════════════════
+function completeStage(n) {
+  clearTimer();
+  if (!state.completedStages.includes(n)) {
+    state.completedStages.push(n); state.score += 200;
+  }
+
+  const zoneEl = document.getElementById(`zone-${n}`);
+  if (zoneEl) {
+    zoneEl.classList.add('completed');
+    const st = zoneEl.querySelector('.zone-status');
+    if (st) { st.className = 'zone-status done'; st.textContent = '✅ مكتمل'; }
+  }
+
+  const nextEl = document.getElementById(`zone-${n+1}`);
+  if (nextEl) {
+    nextEl.classList.remove('locked');
+    const st = nextEl.querySelector('.zone-status');
+    if (st) { st.className = 'zone-status open'; st.textContent = 'متاح الآن'; }
+  }
+
+  playSound('win');
+  saveProgress();
+
+  if (state.completedStages.length >= 4) {
+    showFeedback('🏆', 'أنقذت المدينة!', `أحرزت ${state.score} نقطة! أداء رائع يا بطل!`, 'عرض النتائج', showWinScreen);
+  } else {
+    const msgs = ['','🚗 المحرك يعمل!','❄️ الثلاجة أُنقذت!','🔬 الاختبار نجح!','🏆 الوحش هُزم!'];
+    const descs = ['','أحسنت! فهمت كيف تعمل أشواط المحرك الحراري.','رائع! أتقنت ترتيب دورة التبريد.','ممتاز! تعرفت على طرق انتقال الحرارة.','بطل! هزمت الوحش الحراري!'];
+    showFeedback('⭐', msgs[n], descs[n] + `\n+200 نقطة مكافأة!`, 'العودة للخريطة', showMap);
+  }
+}
+
+function timeOut(n) {
+  playSound('error');
+  showFeedback('⏰', 'انتهى الوقت!', 'حاول مرة أخرى — يمكنك الإجابة!', 'إعادة المحاولة', () => enterZone(n));
+}
+
+// ══════════════════════════════════
+// WIN SCREEN
+// ══════════════════════════════════
+function showWinScreen() {
+  const elapsed = Math.round((Date.now() - state.gameStartTime) / 1000);
+  const m = Math.floor(elapsed/60), s = elapsed%60;
+  const acc = state.totalAnswers > 0 ? Math.round(state.correctAnswers/state.totalAnswers*100) : 0;
+  const level = Math.floor(state.score / 300) + 1;
+  document.getElementById('winScore').textContent = state.score;
+  document.getElementById('winTime').textContent = `${m}:${String(s).padStart(2,'0')}`;
+  document.getElementById('winAccuracy').textContent = acc + '%';
+  document.getElementById('winLevel').textContent = 'Lvl ' + level;
+  saveProgress();
+  updateTeacherTableFirebase();
+  playSound('win');
+  showScreen('win-screen');
+}
+
+function restartGame() {
+  state.score = 0; state.completedStages = []; state.totalAnswers = 0; state.correctAnswers = 0;
+  state.gameStartTime = Date.now();
+  ['zone-1','zone-2','zone-3','zone-4'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('completed');
+      if (i > 0) el.classList.add('locked');
+      const st = el.querySelector('.zone-status');
+      if (st) { st.className = i===0 ? 'zone-status open' : 'zone-status locked-s'; st.textContent = i===0 ? 'متاح الآن' : '🔒 مغلق'; }
+    }
+  });
+  showScreen('home-screen');
+}
+
+// ══════════════════════════════════
+// FEEDBACK OVERLAY
+// ══════════════════════════════════
+let fbCallback = null;
+function showFeedback(icon, title, desc, btnTxt, cb) {
+  document.getElementById('fbIcon').textContent = icon;
+  document.getElementById('fbTitle').textContent = title;
+  document.getElementById('fbDesc').textContent = desc;
+  document.getElementById('fbBtn').textContent = btnTxt || 'حسناً';
+  fbCallback = cb || null;
+  document.getElementById('feedbackOverlay').classList.add('show');
+}
+function closeFeedback() {
+  document.getElementById('feedbackOverlay').classList.remove('show');
+  if (fbCallback) { const cb = fbCallback; fbCallback = null; cb(); }
+}
+
+// ══════════════════════════════════
+// TEACHER PANEL & PASSWORD
+// ══════════════════════════════════
+function askTeacherPassword() {
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').textContent = '';
+  document.getElementById('pwModal').style.display = 'flex';
+  setTimeout(() => document.getElementById('pwInput').focus(), 100);
+}
+
+function checkTeacherPassword() {
+  const val = document.getElementById('pwInput').value.trim();
+  if (val === 'ammar') {
+    document.getElementById('pwModal').style.display = 'none';
+    showTeacher();
+  } else {
+    document.getElementById('pwError').textContent = '❌ كلمة المرور غير صحيحة';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').style.borderColor = '#ff2244';
+    setTimeout(() => { document.getElementById('pwInput').style.borderColor = 'rgba(0,212,255,0.3)'; }, 1500);
+  }
+}
+
+// ══════════════════════════════════
+// FIREBASE SETUP
+// ══════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyChzUTUGRCmhw8mvKphZQ0M7DupYfUomRo",
+  authDomain: "energy-city-game-4aad6.firebaseapp.com",
+  projectId: "energy-city-game-4aad6",
+  storageBucket: "energy-city-game-4aad6.firebasestorage.app",
+  messagingSenderId: "856480037437",
+  appId: "1:856480037437:web:dadecdddddd05c97a34854",
+  measurementId: "G-9W23E2LDH8"
+};
+
+// Load Firebase dynamically
+let db = null;
+let fbReady = false;
+
+(function loadFirebase() {
+  const s1 = document.createElement('script');
+  s1.src = 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js';
+  s1.onload = () => {
+    const s2 = document.createElement('script');
+    s2.src = 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js';
+    s2.onload = () => {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      fbReady = true;
+      console.log('✅ Firebase متصل');
+      updateHomeStats();
+    };
+    document.head.appendChild(s2);
+  };
+  document.head.appendChild(s1);
+})();
+
+// ══════════════════════════════════
+// SAVE & LOAD (Firebase + localStorage backup)
+// ══════════════════════════════════
+async function saveProgress() {
+  const elapsed = Math.round((Date.now() - (state.gameStartTime||Date.now())) / 1000);
+  const m = Math.floor(elapsed/60), s = elapsed%60;
+  const acc = state.totalAnswers > 0 ? Math.round(state.correctAnswers/state.totalAnswers*100) : 0;
+  const record = {
+    name: state.playerName,
+    score: state.score,
+    accuracy: acc,
+    stages: state.completedStages.length,
+    time: `${m}:${String(s).padStart(2,'0')}`,
+    char: state.character,
+    date: new Date().toLocaleDateString('ar-SA'),
+    timestamp: Date.now()
+  };
+
+  // Save to localStorage as backup
+  const local = JSON.parse(localStorage.getItem('energyCityResults') || '[]');
+  const ei = local.findIndex(r => r.name === state.playerName);
+  if (ei >= 0) local[ei] = record; else local.push(record);
+  localStorage.setItem('energyCityResults', JSON.stringify(local));
+
+  // Save to Firebase
+  if (fbReady && db) {
+    try {
+      await db.collection('results').doc(state.playerName).set(record);
+      console.log('✅ حُفظ في Firebase');
+    } catch(e) { console.warn('Firebase save error:', e); }
+  }
+  updateHomeStats();
+}
+
+async function loadAllResults() {
+  if (fbReady && db) {
+    try {
+      const snap = await db.collection('results').get();
+      const records = [];
+      snap.forEach(doc => records.push(doc.data()));
+      return records;
+    } catch(e) {
+      console.warn('Firebase load error:', e);
+    }
+  }
+  // Fallback to localStorage
+  return JSON.parse(localStorage.getItem('energyCityResults') || '[]');
+}
+
+async function updateHomeStats() {
+  const records = await loadAllResults();
+  const best = records.sort((a,b)=>b.score-a.score)[0];
+  const topScore = best ? best.score : 0;
+  const level = Math.floor(topScore/300)+1;
+  const gems = Math.floor(topScore/100);
+  document.getElementById('hStars').textContent = topScore;
+  document.getElementById('hGems').textContent = gems;
+  document.getElementById('hLevel').textContent = level;
+}
+
+async function updateTeacherTableFirebase() {
+  const records = await loadAllResults();
+  const body = document.getElementById('teacherBody');
+  document.getElementById('t-total').textContent = records.length;
+  document.getElementById('t-completed').textContent = records.filter(r=>r.stages>=4).length;
+  const avg = records.length ? Math.round(records.reduce((a,r)=>a+r.score,0)/records.length) : 0;
+  document.getElementById('t-avg').textContent = avg;
+
+  if (!records.length) {
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:30px;">لا توجد بيانات بعد — ابدأ اللعب أولاً</td></tr>';
+    return;
+  }
+  records.sort((a,b) => b.score - a.score);
+  body.innerHTML = records.map((r,i) => {
+    const safeName = r.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    return `
+    <tr>
+      <td><span class="rank-badge rank-${i<3?i+1:''}">${i+1}</span></td>
+      <td style="font-weight:700;">${r.name}</td>
+      <td class="neon-blue" style="font-weight:800;">${r.score}</td>
+      <td>${r.accuracy}%</td>
+      <td>${r.stages}/4</td>
+      <td style="color:var(--text-muted);">${r.time}</td>
+      <td><span style="color:${r.stages>=4?'var(--neon-green)':'var(--neon-orange)'};">${r.stages>=4?'✅ مكتمل':'🔄 جارٍ'}</span></td>
+      <td><button onclick="deleteStudent('${safeName}')" style="background:rgba(255,34,68,0.15);border:1px solid rgba(255,34,68,0.4);border-radius:8px;color:#ff2244;padding:5px 12px;cursor:pointer;font-size:13px;font-family:inherit;" onmouseover="this.style.background='rgba(255,34,68,0.3)'" onmouseout="this.style.background='rgba(255,34,68,0.15)'">🗑️ حذف</button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function deleteStudent(name) {
+  if (!confirm('هل تريد حذف نتيجة الطالب "' + name + '"؟')) return;
+  // Delete from Firebase
+  if (fbReady && db) {
+    try { await db.collection('results').doc(name).delete(); } catch(e) {}
+  }
+  // Delete from localStorage
+  let local = JSON.parse(localStorage.getItem('energyCityResults') || '[]');
+  local = local.filter(r => r.name !== name);
+  localStorage.setItem('energyCityResults', JSON.stringify(local));
+  updateTeacherTableFirebase();
+  updateHomeStats();
+}
+
+async function exportResults() {
+  const records = await loadAllResults();
+  if (!records.length) { alert('لا توجد بيانات للتصدير'); return; }
+  const header = 'الترتيب,الاسم,النقاط,الدقة,المراحل,الوقت,التاريخ\n';
+  records.sort((a,b)=>b.score-a.score);
+  const rows = records.map((r,i) => `${i+1},${r.name},${r.score},${r.accuracy}%,${r.stages}/4,${r.time},${r.date||''}`).join('\n');
+  const blob = new Blob(['\uFEFF'+header+rows], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'نتائج_مدينة_الطاقة.csv'; a.click();
+}
+
+function showTeacher() {
+  updateTeacherTableFirebase();
+  showScreen('teacher-screen');
+}
+
+updateHomeStats();
+</script>
+
+</body>
+</html>
